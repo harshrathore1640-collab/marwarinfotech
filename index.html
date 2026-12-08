@@ -1598,6 +1598,10 @@ footer{
 
 
 .search-ready{background:#f6f9ff}.search-ready .section-copy{max-width:890px;margin-top:22px}.search-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}.search-card{padding:30px;background:#fff;border:1px solid var(--border);border-radius:24px}.search-card h3{font:800 21px/1.3 Manrope,sans-serif;margin-bottom:14px}.search-card p{font-size:15px;line-height:1.8;color:var(--muted)}.search-card a{display:inline-block;color:var(--blue);font-weight:700;margin-top:18px}@media(max-width:940px){.search-card-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.search-card-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.mobile-nav-toggle{display:none;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:var(--text);font-size:22px;cursor:pointer}
+@media(max-width:1150px){.nav-inner{position:relative}.mobile-nav-toggle{display:inline-flex;align-items:center;justify-content:center;order:2}.nav-links{display:none;position:absolute;top:calc(100% + 12px);left:0;right:0;z-index:1002;background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);flex-direction:column;gap:0;max-height:75vh;overflow:auto}.nav-links.is-open{display:flex}.nav-links a{display:block;padding:12px 8px}.nav-btn{margin-left:auto;margin-right:12px}}
+@media(max-width:480px){.nav-btn{padding:11px 13px;font-size:12px}.logo{font-size:16px}.nav-inner{gap:4px}.mobile-nav-toggle{padding:7px 10px}}
 </style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7708813861453648"
@@ -1632,7 +1636,8 @@ footer{
     <span data-admin-editable>Marwar Infotech</span>
 </a>
 
-<nav class="nav-links">
+<button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+<nav class="nav-links" id="primary-nav" aria-label="Main navigation">
 <a href="#services">Services</a>
 <a href="#digital-marketing">Marketing</a>
 <a href="#ai-automation">AI Automation</a>
@@ -2373,6 +2378,23 @@ window.addEventListener("mousemove",(e)=>{
     });
 });
 
+
+// Responsive navigation without hiding service pages on mobile
+const mobileNavToggle=document.getElementById("mobileNavToggle");
+const primaryNav=document.getElementById("primary-nav");
+if(mobileNavToggle && primaryNav){
+    mobileNavToggle.addEventListener("click",()=>{
+        const expanded=mobileNavToggle.getAttribute("aria-expanded")==="true";
+        mobileNavToggle.setAttribute("aria-expanded",String(!expanded));
+        mobileNavToggle.setAttribute("aria-label",expanded?"Open navigation menu":"Close navigation menu");
+        primaryNav.classList.toggle("is-open",!expanded);
+    });
+    primaryNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+        primaryNav.classList.remove("is-open");
+        mobileNavToggle.setAttribute("aria-expanded","false");
+        mobileNavToggle.setAttribute("aria-label","Open navigation menu");
+    }));
+}
 
 // HERO BACKGROUND AUTO SLIDER
 let currentSlide = 0;
